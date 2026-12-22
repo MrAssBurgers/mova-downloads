@@ -3,7 +3,7 @@
 MoVa turns one idea into an animated short. Make an account at [movaanimations.com](https://movaanimations.com), then install the app.
 
 1. Download **MoVa-Setup.exe** from the [latest release](https://github.com/MrAssBurgers/mova-downloads/releases/latest).
-2. Open it and choose **Install MoVa**. It installs for you only and needs about 2 GB of free space.
+2. Open it and press **Install**. It downloads the rest (about 360 MB), installs for you only and needs 2 GB of free space.
 3. Sign in with your MoVa account and connect Claude or ChatGPT.
 
 MoVa uses [Blender](https://www.blender.org/download/), a free program, to draw your videos.
