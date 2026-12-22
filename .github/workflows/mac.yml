@@ -7,11 +7,14 @@ on:
       release:
         description: Draft release that holds MoVa-mac-source.zip
         default: mac-source
+      mac:
+        description: Which of GitHub's Macs, macos-15 or macos-26
+        default: macos-15
 permissions:
   contents: write                 # a draft release can only be read with this
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
