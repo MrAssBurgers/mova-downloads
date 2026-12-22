@@ -1,0 +1,40 @@
+# Builds MoVa-Mac.dmg on GitHub's own Mac. It lives in mova-downloads as .github/workflows/mac.yml.
+# MoVa-mac-source.zip (packaging/macos/source.py) waits on a draft release, which only the owner can see.
+name: Mac installer
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Draft release that holds MoVa-mac-source.zip
+        default: mac-source
+permissions:
+  contents: write                 # a draft release can only be read with this
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      WANTED: ${{ inputs.release }}
+    steps:
+      - name: Get the files
+        run: |
+          gh release download "$WANTED" -p MoVa-mac-source.zip
+          unzip -q MoVa-mac-source.zip
+      - name: Python 3.14
+        run: |
+          curl -fsSLo python.pkg https://www.python.org/ftp/python/3.14.7/python-3.14.7-macos11.pkg
+          sudo installer -pkg python.pkg -target /
+          /Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install -q --only-binary=:all: -r Mova/ui/mac/requirements-mac.txt
+      - name: Build and test
+        run: |
+          export PATH="/Library/Frameworks/Python.framework/Versions/3.14/bin:$PATH"
+          export SOURCE="$PWD/MoVa-mac-source.zip" OUT="$PWD/out" STUDIO_VENV="$RUNNER_TEMP/venv"
+          bash Mova/packaging/macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MoVa-Mac
+          path: out/MoVa-Mac.dmg
+          compression-level: 0
