@@ -36,6 +36,7 @@ jobs:
           export PATH="/Library/Frameworks/Python.framework/Versions/3.14/bin:$PATH"
           export SOURCE="$PWD/MoVa-mac-source.zip" OUT="$PWD/out" STUDIO_VENV="$RUNNER_TEMP/venv"
           PYTHONPATH=Mova/src "$RUNNER_TEMP/venv/bin/python" -B Mova/tests/test_updates.py MacSwap
+          "$RUNNER_TEMP/venv/bin/python" -B Mova/tests/test_mac_pack.py
           bash Mova/packaging/macos/build.sh
       - uses: actions/upload-artifact@v4
         with:
